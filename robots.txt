@@ -1,0 +1,4 @@
+# Non-production builds must not be crawled.
+User-agent: *
+Disallow: /
+Sitemap: https://www.freelifespace.com/sitemap.xml

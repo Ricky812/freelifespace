@@ -1,0 +1,62 @@
+{
+  "siteUrl": "https://www.freelifespace.com",
+  "production": false,
+  "pages": [
+    {
+      "path": "/",
+      "file": "index.html",
+      "title": "FreeLifeSpace | Online Life Coaching",
+      "description": "One-on-one audio and video life coaching for burnout, loss and career confusion. Book an introductory demo call for ₹199.",
+      "h1": "Rediscover your purpose with one-on-one life session",
+      "indexable": true
+    },
+    {
+      "path": "/contact-us",
+      "file": "contact-us.html",
+      "title": "Contact FreeLifeSpace",
+      "description": "Questions about coaching programmes, demo calls or an existing booking? Email care.flspace@gmail.com. We aim to reply within 2 hours.",
+      "h1": "Contact Us",
+      "indexable": true
+    },
+    {
+      "path": "/terms-and-conditions",
+      "file": "terms-and-conditions.html",
+      "title": "Terms and Conditions | FreeLifeSpace",
+      "description": "Read the terms for using FreeLifeSpace and booking audio and video coaching programmes.",
+      "h1": "Terms and Conditions",
+      "indexable": true
+    },
+    {
+      "path": "/refund-policy",
+      "file": "refund-policy.html",
+      "title": "Refund Policy | FreeLifeSpace",
+      "description": "Review the FreeLifeSpace refund policy before booking. Payments are final and non-refundable.",
+      "h1": "Refund Policy",
+      "indexable": true
+    },
+    {
+      "path": "/privacy-policy",
+      "file": "privacy-policy.html",
+      "title": "Privacy Policy | FreeLifeSpace",
+      "description": "Learn how FreeLifeSpace handles personal information, privacy, and your data rights.",
+      "h1": "Privacy Policy",
+      "indexable": true
+    },
+    {
+      "path": "/privacy.html",
+      "file": "privacy.html",
+      "title": "Privacy Choices | FreeLifeSpace",
+      "description": "Manage this browser’s analytics data and learn how FreeLifeSpace handles appointment information.",
+      "h1": "Privacy notice",
+      "indexable": false
+    },
+    {
+      "path": "/dashboard.html",
+      "file": "dashboard.html",
+      "title": "FreeLifeSpace Insights",
+      "description": "Private dashboard for FreeLifeSpace website analytics and appointment activity.",
+      "h1": "Welcome back.",
+      "indexable": false
+    }
+  ]
+}

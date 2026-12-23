@@ -1,0 +1,163 @@
+.legal-header .site-header-inner {
+    grid-template-columns: 1fr 2fr 1fr;
+    padding: 0 24px;
+}
+
+.legal-header .site-logo {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+}
+
+.legal-header .primary-nav {
+    grid-row: 1;
+}
+
+.legal-header .header-cta {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    text-decoration: none;
+}
+
+.legal-mobile-nav {
+    display: none;
+}
+
+.legal-main {
+    width: min(100% - 40px, 800px);
+    margin: 0 auto;
+    padding: 120px 0 80px;
+}
+
+.legal-back,
+.legal-copy a {
+    color: var(--muted-green);
+    text-underline-offset: 3px;
+}
+
+.legal-copy {
+    margin-top: 28px;
+    padding: clamp(24px, 5vw, 48px);
+    border: 1px solid var(--line-green);
+    border-radius: 24px;
+    background: var(--cream);
+    line-height: 1.75;
+}
+
+.legal-copy h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 5vw, 3.5rem);
+    line-height: 1.1;
+}
+
+.legal-copy h2 {
+    margin: 2rem 0 0.6rem;
+    font-size: 1.8rem;
+    line-height: 1.2;
+}
+
+.legal-copy p,
+.legal-copy ul {
+    margin: 1rem 0;
+}
+
+.legal-copy li + li {
+    margin-top: 0.6rem;
+}
+
+.legal-updated {
+    color: var(--muted-green);
+    font-size: 0.9rem;
+}
+
+.legal-toc {
+    margin: 2rem 0;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--line-green);
+    border-radius: 16px;
+}
+
+.legal-toc h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.4rem;
+}
+
+.legal-toc ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.legal-toc li + li {
+    margin-top: 0.2rem;
+}
+
+.legal-footer-links {
+    gap: 12px 22px;
+}
+
+.footer-copyright {
+    margin: 16px 0 0;
+    color: var(--sage);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .legal-header .site-header-inner {
+        grid-template-columns: auto 1fr auto;
+        gap: 10px;
+        padding: 0 16px;
+    }
+
+    .legal-header .header-cta {
+        display: inline-block;
+        font-size: 0.7rem;
+        padding: 9px 10px;
+    }
+
+    .legal-header .site-logo {
+        grid-column: 3;
+        gap: 6px;
+        font-size: clamp(1rem, 4vw, 1.8rem);
+    }
+
+    .legal-header .logo-mark {
+        width: 28px;
+        height: 32px;
+        font-size: 20px;
+    }
+
+    .legal-mobile-nav {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: center;
+    }
+
+    .legal-mobile-nav summary {
+        cursor: pointer;
+        color: var(--cream);
+    }
+
+    .legal-mobile-nav nav {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        display: grid;
+        width: 100%;
+        gap: 12px;
+        padding: 20px 24px;
+        background: var(--forest-green);
+    }
+
+    .legal-mobile-nav a {
+        color: var(--cream);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
