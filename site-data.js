@@ -35,5 +35,6 @@ window.freeLifeSpaceSiteData = Object.freeze({
     "Video Programme": 60,
     "45-Day Video Programme": 60,
     "15-Minute Demo Call": 30
-  }
+  },
+  "bookingApiOrigin": "https://freelifespace-app-production.up.railway.app"
 });

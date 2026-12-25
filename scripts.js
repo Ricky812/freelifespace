@@ -2,7 +2,9 @@
 const isLiveServerPreview = window.location.protocol === 'http:' &&
     ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname) &&
     window.location.port === '5501';
-const API_BASE_URL = window.location.protocol === 'file:' || isLiveServerPreview ? 'http://localhost:3000' : '';
+const API_BASE_URL = window.location.protocol === 'file:' || isLiveServerPreview
+    ? 'http://localhost:3000'
+    : window.freeLifeSpaceSiteData?.bookingApiOrigin || '';
 
 function apiUrl(path) {
     return `${API_BASE_URL}${path}`;
@@ -260,6 +262,14 @@ const bookingModalSessionKey = 'bookingModalOpened';
             document.getElementById('retry-availability').classList.add('hidden');
         }
 
+        async function readAvailabilityResponse(response) {
+            try {
+                return await response.json();
+            } catch {
+                throw new Error('The booking service returned an invalid response. Please try again later.');
+            }
+        }
+
         async function initializeBookingCalendar() {
             const requestId = ++calendarRequestId;
             const dateInput = document.getElementById('input-date');
@@ -268,7 +278,7 @@ const bookingModalSessionKey = 'bookingModalOpened';
             setAvailabilityStatus('Loading available dates…');
             try {
                 const response = await fetch(apiUrl(`/api/availability?date=today&package=${encodeURIComponent(packageName)}`));
-                const result = await response.json();
+                const result = await readAvailabilityResponse(response);
                 if (!response.ok) throw new Error(result.error || 'Could not load available dates.');
                 if (requestId !== calendarRequestId) return;
                 if (!/^\d{4}-\d{2}-\d{2}$/.test(result.earliestDate) ||
@@ -280,7 +290,7 @@ const bookingModalSessionKey = 'bookingModalOpened';
                 setAvailabilityStatus('');
             } catch (error) {
                 if (requestId !== calendarRequestId) return;
-                const message = error instanceof TypeError && API_BASE_URL
+                const message = error instanceof TypeError && API_BASE_URL === 'http://localhost:3000'
                     ? 'Booking service is not reachable at http://localhost:3000. Start it from the rcoachc folder with "npm.cmd start", then retry.'
                     : error.message || 'Could not load available dates.';
                 setAvailabilityStatus(message);
@@ -307,7 +317,7 @@ const bookingModalSessionKey = 'bookingModalOpened';
             timeInput.disabled = true;
             try {
                 const response = await fetch(apiUrl(`/api/availability?date=${encodeURIComponent(selectedDate)}&package=${encodeURIComponent(packageName)}`));
-                const result = await response.json();
+                const result = await readAvailabilityResponse(response);
                 if (!response.ok) throw new Error(result.error || 'Could not load appointment times.');
                 if (requestId !== availabilityRequestId || document.getElementById('input-date').value !== selectedDate ||
                     document.getElementById('selected-package-input').value !== packageName) return;
@@ -366,7 +376,7 @@ const bookingModalSessionKey = 'bookingModalOpened';
             } catch (error) {
                 if (requestId !== availabilityRequestId || document.getElementById('input-date').value !== selectedDate) return;
                 timeInput.replaceChildren(new Option('Appointment times could not be loaded', ''));
-                const message = error instanceof TypeError && API_BASE_URL
+                const message = error instanceof TypeError && API_BASE_URL === 'http://localhost:3000'
                     ? 'Booking service is not reachable at http://localhost:3000. Start it from the rcoachc folder with "node server.js", then retry.'
                     : error.message;
                 setAvailabilityStatus(message);
